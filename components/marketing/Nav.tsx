@@ -23,8 +23,23 @@ export function Nav() {
       <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 md:px-8">
         <Link
           href="/"
-          className="font-display text-xl font-extrabold tracking-tight text-ink"
+          className="flex items-center gap-2 font-display text-xl font-extrabold tracking-tight text-ink"
         >
+          {/* Same mark as the favicon and the app header. */}
+          <svg viewBox="0 0 32 32" width={26} height={26} aria-hidden>
+            <rect width="32" height="32" rx="7" fill="#5B67F1" />
+            <text
+              x="16"
+              y="22.5"
+              textAnchor="middle"
+              fontFamily="var(--font-manrope), Manrope, Arial, sans-serif"
+              fontSize="18"
+              fontWeight="800"
+              fill="#FFFFFF"
+            >
+              S
+            </text>
+          </svg>
           Settle
         </Link>
         <div className="flex items-center gap-2 md:gap-6">
