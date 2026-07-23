@@ -1,26 +1,127 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Brand palette v2 — "Morning light" */
+  --brand: #5b67f1;
+  --brand-deep: #3b44b8;
+  --night: #12142b;
+  --sunrise: #ff8552;
+  --mint: #3ecfaf;
+  --paper: #fafafc;
+  --ink: #171923;
+  --cloud: #eef1ff;
+  --peach: #fff1ea;
+  --line: #e4e7f0;
+  --night-text: #f5f6ff;
+  --night-muted: #9aa1c9;
+
+  --g-hero: linear-gradient(135deg, #5b67f1 0%, #8b5cf6 45%, #ff8552 100%);
+  --g-night: linear-gradient(180deg, #12142b 0%, #232864 100%);
+  --g-text: var(--g-hero);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-brand: var(--brand);
+  --color-brand-deep: var(--brand-deep);
+  --color-night: var(--night);
+  --color-sunrise: var(--sunrise);
+  --color-mint: var(--mint);
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-cloud: var(--cloud);
+  --color-peach: var(--peach);
+  --color-line: var(--line);
+  --color-night-text: var(--night-text);
+  --color-night-muted: var(--night-muted);
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* --g-hero gradient text (one word of the H1, the dark-band question) */
+.gradient-text {
+  background: var(--g-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Primary CTA — gradient position shift on hover, no idle animation */
+.btn-hero {
+  background-image: var(--g-hero);
+  background-size: 200% 200%;
+  background-position: 0% 50%;
+  transition:
+    background-position 400ms ease,
+    transform 400ms ease,
+    box-shadow 400ms ease;
+}
+.btn-hero:hover {
+  background-position: 100% 50%;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgba(91, 103, 241, 0.35);
+}
+
+/* Decorative hero blob — the third and last --g-hero use per page */
+.hero-blob {
+  background-image: var(--g-hero);
+  filter: blur(80px);
+  opacity: 0.15;
+  animation: blob-drift 20s ease-in-out infinite alternate;
+}
+@keyframes blob-drift {
+  from {
+    transform: translate(0, 0) scale(1);
+  }
+  to {
+    transform: translate(-60px, 40px) scale(1.15);
+  }
+}
+
+/* Floating hero chips — gentle bob, desynced via animation-delay */
+.chip-bob {
+  animation: chip-bob 6s ease-in-out infinite;
+}
+@keyframes chip-bob {
+  0%,
+  100% {
+    transform: translateY(0) rotate(var(--chip-rot, 0deg));
+  }
+  50% {
+    transform: translateY(-6px) rotate(var(--chip-rot, 0deg));
+  }
+}
+
+.feature-card {
+  transition:
+    transform 200ms ease,
+    border-color 200ms ease,
+    box-shadow 200ms ease;
+}
+.feature-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--brand);
+  box-shadow: 0 12px 32px rgba(23, 25, 35, 0.06);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-blob,
+  .chip-bob {
+    animation: none;
+  }
+  .feature-card,
+  .feature-card:hover {
+    transform: none;
+  }
+  .btn-hero,
+  .btn-hero:hover {
+    transform: none;
+  }
 }

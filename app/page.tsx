@@ -1,65 +1,263 @@
-import Image from "next/image";
+import { APP_URL } from "@/lib/config";
+import { Nav } from "@/components/marketing/Nav";
+import { Footer } from "@/components/marketing/Footer";
+import { HeroDemo } from "@/components/marketing/HeroDemo";
+import { Reveal, SlideIn } from "@/components/marketing/Reveal";
+import {
+  DumpModalShot,
+  WeekCalendarShot,
+} from "@/components/marketing/Screenshots";
 
-export default function Home() {
+const STEPS = [
+  {
+    title: "Dump",
+    body: "Write it like you think it. Half-sentences, worries, “gym at some point” — all welcome. No fields, no forms.",
+  },
+  {
+    title: "Settle thinks",
+    body: "AI extracts real tasks, sets priorities, estimates durations, reads deadlines, and spreads the work across your week — around what’s already planned.",
+  },
+  {
+    title: "Live the plan",
+    body: "A familiar day-and-week planner: lists, a calendar, drag & drop. Everything the AI decided, you can change.",
+  },
+];
+
+const FEATURES = [
+  {
+    title: "Messy input, welcome",
+    body: "No title fields, no time pickers, no forms. Type the way thoughts actually come — Settle does the structuring.",
+    icon: (
+      <path d="M7 12h14M7 18h10M7 24h14m4-18H11a4 4 0 0 0-4 4v20l6-4h14a4 4 0 0 0 4-4V10a4 4 0 0 0-4-4Z" />
+    ),
+  },
+  {
+    title: "Decisions made for you",
+    body: "Priority, duration, deadline, which day — the four choices you postpone are made in seconds. Change any of them with a tap.",
+    icon: (
+      <path d="M20 6v6m0 16v6m14-14h-6M12 20H6m24.4-10.4-4.2 4.2M13.8 26.2l-4.2 4.2m20.8 0-4.2-4.2M13.8 13.8 9.6 9.6" />
+    ),
+  },
+  {
+    title: "A realistic week, not a wishlist",
+    body: "Tasks are spread across days around your existing load — and Settle tells you when you’ve planned 9 hours into an 8-hour day.",
+    icon: (
+      <path d="M8 12h24M8 20h24M8 28h14M12 6v4m16-4v4M9 6h22a2 2 0 0 1 2 2v24a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2Z" />
+    ),
+  },
+  {
+    title: "Worries aren’t tasks",
+    body: "“Stressed about the launch” becomes a note, not a to-do. Your plan stays a plan — not a guilt list.",
+    icon: (
+      <path d="M20 33s-11-6.4-11-14.5A6.5 6.5 0 0 1 20 13a6.5 6.5 0 0 1 11 5.5C31 26.6 20 33 20 33Z" />
+    ),
+  },
+  {
+    title: "It knows how long things take",
+    body: "A call is 10 minutes; a deck is 2 hours. Estimates come from what the task is, so your day adds up honestly.",
+    icon: <path d="M20 11v9l6 4m8-4a14 14 0 1 1-28 0 14 14 0 0 1 28 0Z" />,
+  },
+  {
+    title: "Lands where you’re comfortable",
+    body: "The output is a normal planner — day, week, calendar, drag & drop. The magic is how the plan gets there.",
+    icon: (
+      <path d="M7 9a2 2 0 0 1 2-2h8v26H9a2 2 0 0 1-2-2V9Zm16-2h8a2 2 0 0 1 2 2v9H23V7Zm0 16h10v8a2 2 0 0 1-2 2h-8V23Z" />
+    ),
+  },
+];
+
+export default function Landing() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+    <div className="flex flex-1 flex-col bg-paper">
+      <Nav />
+      <main className="flex-1">
+        {/* §3.2 Hero — the parse IS the demo */}
+        <section className="relative overflow-hidden">
+          <div
+            className="hero-blob pointer-events-none absolute -top-32 -right-32 h-[480px] w-[480px] rounded-full"
+            aria-hidden
+          />
+          <div className="relative mx-auto grid max-w-6xl items-center gap-14 px-5 pt-16 pb-24 md:px-8 lg:grid-cols-[11fr_9fr] lg:gap-10 lg:pt-24 lg:pb-32">
+            <div>
+              <p className="text-[13px] font-semibold tracking-[0.14em] text-brand">
+                FOR PEOPLE WHOSE TO-DO LIST LIVES IN THEIR HEAD
+              </p>
+              <h1 className="mt-4 font-display text-[40px] leading-[1.05] font-extrabold tracking-[-0.03em] text-ink md:text-[64px]">
+                Dump the chaos.
+                <br />
+                Get a <span className="gradient-text">plan</span>.
+              </h1>
+              <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink/70">
+                Type everything on your mind — one messy stream. Settle turns it
+                into prioritized, time-estimated tasks scheduled across your
+                week. Your calendar needs you to already know what, when, and
+                how long. Settle figures that out for you.
+              </p>
+              <div className="mt-8 flex flex-wrap items-center gap-3">
+                <a
+                  href={APP_URL}
+                  className="btn-hero rounded-full px-6 py-3.5 text-base font-semibold text-white"
+                >
+                  Clear your head — free
+                </a>
+                <a
+                  href="#how-it-works"
+                  className="rounded-full border border-line px-6 py-3.5 text-base font-semibold text-ink transition-colors hover:bg-cloud"
+                >
+                  See how it works ↓
+                </a>
+              </div>
+              <p className="mt-4 text-sm text-ink/50">
+                Sign in with Google · No card required
+              </p>
+            </div>
+            <div className="px-3 sm:px-8 lg:px-0">
+              <HeroDemo />
+            </div>
+          </div>
+        </section>
+
+        {/* §3.3 How it works */}
+        <section id="how-it-works" className="bg-cloud">
+          <div className="mx-auto max-w-6xl px-5 py-20 md:px-8 lg:py-28">
+            <Reveal>
+              <h2 className="font-display text-3xl font-extrabold tracking-[-0.02em] text-ink md:text-4xl">
+                How it works
+              </h2>
+            </Reveal>
+            <div className="mt-12 grid gap-10 md:grid-cols-3">
+              {STEPS.map((step, i) => (
+                <Reveal key={step.title} delay={i * 0.08}>
+                  <p className="font-mono text-sm font-semibold text-sunrise">
+                    {String(i + 1).padStart(2, "0")}
+                  </p>
+                  <h3 className="mt-3 font-display text-xl font-bold text-ink">
+                    {step.title}
+                  </h3>
+                  <p className="mt-2 leading-relaxed text-ink/70">{step.body}</p>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* §3.4 Feature grid */}
+        <section id="features" className="bg-paper">
+          <div className="mx-auto max-w-6xl px-5 py-20 md:px-8 lg:py-28">
+            <Reveal>
+              <h2 className="max-w-2xl font-display text-3xl font-extrabold tracking-[-0.02em] text-ink md:text-4xl">
+                Your calendar starts with a form. Settle starts with your head.
+              </h2>
+            </Reveal>
+            <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+              {FEATURES.map((feature, i) => (
+                <Reveal key={feature.title} delay={i * 0.08}>
+                  <div className="feature-card h-full rounded-2xl border border-line bg-white p-6">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-cloud">
+                      <svg
+                        className="h-5 w-5 text-brand"
+                        viewBox="0 0 40 40"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2.5"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        aria-hidden
+                      >
+                        {feature.icon}
+                      </svg>
+                    </div>
+                    <h3 className="mt-4 font-display text-lg font-bold text-ink">
+                      {feature.title}
+                    </h3>
+                    <p className="mt-2 text-[15px] leading-relaxed text-ink/70">
+                      {feature.body}
+                    </p>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* §3.5 Deep-dive rows */}
+        <section className="bg-paper">
+          <div className="mx-auto max-w-6xl space-y-24 px-5 pb-24 md:px-8">
+            <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+              <SlideIn from="left">
+                <DumpModalShot />
+              </SlideIn>
+              <Reveal>
+                <h3 className="font-display text-2xl font-extrabold tracking-[-0.02em] text-ink md:text-3xl">
+                  Fifteen minutes of planning. Done in ten seconds.
+                </h3>
+                <p className="mt-4 text-lg leading-relaxed text-ink/70">
+                  The part of planning everyone skips — deciding what matters,
+                  how long it takes, and when to do it — is exactly the part
+                  Settle automates.
+                </p>
+              </Reveal>
+            </div>
+            <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+              <Reveal className="lg:order-1">
+                <h3 className="font-display text-2xl font-extrabold tracking-[-0.02em] text-ink md:text-3xl">
+                  Then it’s just… your week.
+                </h3>
+                <p className="mt-4 text-lg leading-relaxed text-ink/70">
+                  Review what the AI proposed, drag anything anywhere, and get
+                  on with it. Every field of every task is yours to change.
+                </p>
+              </Reveal>
+              <SlideIn from="right" className="lg:order-2">
+                <WeekCalendarShot />
+              </SlideIn>
+            </div>
+          </div>
+        </section>
+
+        {/* §3.6 Dark band — positioning without names */}
+        <section className="bg-[image:var(--g-night)]">
+          <div className="mx-auto max-w-3xl px-5 py-24 text-center md:px-8 lg:py-32">
+            <Reveal>
+              <h2 className="font-display text-3xl font-extrabold tracking-[-0.02em] text-night-text md:text-4xl">
+                Every planner asks you to do the planning.
+              </h2>
+              <p className="mx-auto mt-6 max-w-2xl leading-relaxed text-night-muted">
+                Fill in the fields. Estimate the hours. Run the morning ritual.
+                Planning tools keep asking for structured input — which is the
+                work you were avoiding in the first place. Settle asks one
+                question instead:
+              </p>
+              <p className="gradient-text mt-10 font-display text-4xl font-extrabold tracking-[-0.03em] md:text-5xl">
+                What’s on your mind?
+              </p>
+            </Reveal>
+          </div>
+        </section>
+
+        {/* §3.7 Final CTA */}
+        <section className="bg-paper">
+          <div className="mx-auto max-w-6xl px-5 py-20 text-center md:px-8 lg:py-28">
+            <Reveal>
+              <h2 className="font-display text-3xl font-extrabold tracking-[-0.02em] text-ink md:text-4xl">
+                What’s on your mind?
+              </h2>
+              <p className="mt-4 text-lg text-ink/70">
+                Clear your head in ten seconds. Free.
+              </p>
+              <div className="mt-8">
+                <a
+                  href={APP_URL}
+                  className="btn-hero inline-block rounded-full px-8 py-4 text-base font-semibold text-white"
+                >
+                  Try Settle
+                </a>
+              </div>
+            </Reveal>
+          </div>
+        </section>
       </main>
+      <Footer />
     </div>
   );
 }
