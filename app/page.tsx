@@ -11,7 +11,7 @@ import {
 const STEPS = [
   {
     title: "Dump",
-    body: "Write it like you think it. Half-sentences, worries, “gym at some point” — all welcome. No fields, no forms.",
+    body: "Write it like you think it — or tap the mic and just say it. Half-sentences, worries, “gym at some point” — all welcome. No fields, no forms.",
   },
   {
     title: "Settle thinks",
@@ -19,7 +19,7 @@ const STEPS = [
   },
   {
     title: "Live the plan",
-    body: "A familiar day-and-week planner: lists, a calendar, drag & drop. Everything the AI decided, you can change.",
+    body: "A familiar day-and-week planner: lists, a calendar, drag & drop. Everything the AI decided, you can change — and when a day overflows, one tap rebalances the week.",
   },
 ];
 
@@ -32,6 +32,13 @@ const FEATURES = [
     ),
   },
   {
+    title: "Say it, don’t type it",
+    body: "Tap the mic and ramble — any language. Settle transcribes your stream into the dump, and you see and fix the text before anything becomes a plan.",
+    icon: (
+      <path d="M20 6a5 5 0 0 1 5 5v8a5 5 0 0 1-10 0v-8a5 5 0 0 1 5-5Zm-9 13a9 9 0 0 0 18 0M20 28v6" />
+    ),
+  },
+  {
     title: "Decisions made for you",
     body: "Priority, duration, deadline, which day — the four choices you postpone are made in seconds. Change any of them with a tap.",
     icon: (
@@ -40,10 +47,22 @@ const FEATURES = [
   },
   {
     title: "A realistic week, not a wishlist",
-    body: "Tasks are spread across days around your existing load — and Settle tells you when you’ve planned 9 hours into an 8-hour day.",
+    body: "Tasks are spread across days around your existing load — and Settle tells you when you’ve planned 9 hours into a 6-hour day.",
     icon: (
       <path d="M8 12h24M8 20h24M8 28h14M12 6v4m16-4v4M9 6h22a2 2 0 0 1 2 2v24a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2Z" />
     ),
+  },
+  {
+    title: "Overloaded? One tap.",
+    body: "When a day won’t fit, Settle proposes exactly which tasks to move and where — never past a deadline. You approve every move, or none.",
+    icon: (
+      <path d="M8 14a12 12 0 0 1 21-3m3-6v7h-7M32 26a12 12 0 0 1-21 3m-3 6v-7h7" />
+    ),
+  },
+  {
+    title: "Runs on your hours",
+    body: "Four, six, eight focused hours — you tell Settle what a real day holds. Overload warnings and rebalancing use your number, not a default.",
+    icon: <path d="M20 23l6-7M7 29a14 14 0 1 1 26 0" />,
   },
   {
     title: "Worries aren’t tasks",
@@ -88,10 +107,10 @@ export default function Landing() {
                 Get a <span className="gradient-text">plan</span>.
               </h1>
               <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink/70">
-                Type everything on your mind — one messy stream. Settle turns it
-                into prioritized, time-estimated tasks scheduled across your
-                week. Your calendar needs you to already know what, when, and
-                how long. Settle figures that out for you.
+                Type it — or just say it out loud. One messy stream, and Settle
+                turns it into prioritized, time-estimated tasks scheduled across
+                your week. Your calendar needs you to already know what, when,
+                and how long. Settle figures that out for you.
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 <a
@@ -194,7 +213,8 @@ export default function Landing() {
                 <p className="mt-4 text-lg leading-relaxed text-ink/70">
                   The part of planning everyone skips — deciding what matters,
                   how long it takes, and when to do it — is exactly the part
-                  Settle automates.
+                  Settle automates. Type it or speak it; the plan comes out the
+                  same.
                 </p>
               </Reveal>
             </div>

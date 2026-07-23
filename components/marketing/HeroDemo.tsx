@@ -177,9 +177,24 @@ export function HeroDemo() {
       >
         {/* The dump */}
         <div className="rounded-xl bg-paper p-3.5 ring-1 ring-line">
-          <p className="font-mono text-[10px] uppercase tracking-widest text-ink/35">
-            What’s on your mind?
-          </p>
+          <div className="flex items-center justify-between">
+            <p className="font-mono text-[10px] uppercase tracking-widest text-ink/35">
+              What’s on your mind?
+            </p>
+            {/* The mic — voice input ships in the product; the demo wears it too. */}
+            <svg
+              className="h-3.5 w-3.5 text-ink/30"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              aria-hidden
+            >
+              <rect x="9" y="3" width="6" height="11" rx="3" />
+              <path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3" />
+            </svg>
+          </div>
           <p className="mt-1.5 min-h-[4.5rem] text-sm leading-relaxed text-ink/80">
             {typed}
             {!reduceMotion && effectivePhase === "typing" && (

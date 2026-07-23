@@ -23,6 +23,10 @@ const FAQ = [
     a: "Only you. Your dumps and plans are private to your account.",
   },
   {
+    q: "Is my voice recording stored?",
+    a: "No. Audio is transcribed and immediately discarded — only the text you review lands in your dump.",
+  },
+  {
     q: "Does it work on mobile?",
     a: "Yes — the web app is mobile-first, so the planner works wherever your head is.",
   },
@@ -97,6 +101,9 @@ export function PricingClient() {
             <ul className="mt-6 space-y-3 text-[15px] text-ink/75">
               <li className="flex gap-2.5">
                 <Check /> 10 AI brain dumps a month
+              </li>
+              <li className="flex gap-2.5">
+                <Check /> Voice input — speak your dump
               </li>
               <li className="flex gap-2.5">
                 <Check /> Unlimited tasks, views, drag &amp; drop

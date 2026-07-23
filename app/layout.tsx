@@ -20,11 +20,11 @@ const jetbrains = JetBrains_Mono({
 export const metadata: Metadata = {
   title: "Settle — dump the chaos, get a plan",
   description:
-    "Type everything on your mind — one messy stream. Settle turns it into prioritized, time-estimated tasks scheduled across your week. Your calendar needs you to already know what, when, and how long. Settle figures that out for you.",
+    "Type it — or say it out loud. One messy stream, and Settle turns it into prioritized, time-estimated tasks scheduled across your week. Your calendar needs you to already know what, when, and how long. Settle figures that out for you.",
   openGraph: {
     title: "Settle — dump the chaos, get a plan",
     description:
-      "Type everything on your mind — one messy stream. Settle turns it into prioritized, time-estimated tasks scheduled across your week.",
+      "Type it — or say it out loud. One messy stream, and Settle turns it into prioritized, time-estimated tasks scheduled across your week.",
     siteName: "Settle",
     type: "website",
   },
